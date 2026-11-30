@@ -1,0 +1,2091 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Mon, 30 Nov 2026 21:16:46",
+	"created": "2026-11-30T21:16:46.032785123Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://localhost:8080",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "67"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "26"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "173"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "2"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://localhost:8080",
+			"@host": "localhost",
+			"@port": "8080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "1",
+							"uri": "http://localhost:8080/v3/api-docs",
+							"nodeName": "http:\/\/localhost:8080\/v3\/api-docs",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "98",
+							"uri": "http://localhost:8080/api/v1/auth/logout",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/logout ()({refreshToken})",
+							"method": "POST",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 401 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo (actorCodigo)",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "1326",
+							"uri": "http://localhost:8080/api/v1/notificaciones?userId=http%3A%2F%2Fwww.google.com%2F",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones (userId)",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "135",
+							"uri": "http://localhost:8080/api/v1/notificaciones?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones (userId)",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos/documento?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos\/documento (usuarioCodigo)",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2206",
+							"uri": "http://localhost:8080",
+							"nodeName": "http:\/\/localhost:8080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "136",
+							"uri": "http://localhost:8080/7060227969889170643",
+							"nodeName": "http:\/\/localhost:8080\/7060227969889170643",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2267",
+							"uri": "http://localhost:8080/api",
+							"nodeName": "http:\/\/localhost:8080\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "137",
+							"uri": "http://localhost:8080/api/451355103605416758",
+							"nodeName": "http:\/\/localhost:8080\/api\/451355103605416758",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2268",
+							"uri": "http://localhost:8080/api/v1",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "138",
+							"uri": "http://localhost:8080/api/v1/8766475388115652210",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/8766475388115652210",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2269",
+							"uri": "http://localhost:8080/api/v1/actas",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/actas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2291",
+							"uri": "http://localhost:8080/api/v1/actas?search=http%3A%2F%2Fwww.google.com%2F&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/actas (page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "133",
+							"uri": "http://localhost:8080/api/v1/actas?search=ZAP&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/actas (page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "139",
+							"uri": "http://localhost:8080/api/v1/actas/5566695098871525782",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/actas\/5566695098871525782",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2270",
+							"uri": "http://localhost:8080/api/v1/actas/pendientes?page=http%3A%2F%2Fwww.google.com%2F&pageSize=20",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/actas\/pendientes (page,pageSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "134",
+							"uri": "http://localhost:8080/api/v1/actas/pendientes?page=1&pageSize=20",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/actas\/pendientes (page,pageSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2290",
+							"uri": "http://localhost:8080/api/v1/asistencias",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/asistencias",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "140",
+							"uri": "http://localhost:8080/api/v1/asistencias/2410203948474369060",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/asistencias\/2410203948474369060",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2331",
+							"uri": "http://localhost:8080/api/v1/auth",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "141",
+							"uri": "http://localhost:8080/api/v1/auth/1964909572927067522",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/1964909572927067522",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "132",
+							"uri": "http://localhost:8080/api/v1/auth/usuario-actual?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/usuario-actual (userId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2332",
+							"uri": "http://localhost:8080/api/v1/becas",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "142",
+							"uri": "http://localhost:8080/api/v1/becas/7227436986435793484",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas\/7227436986435793484",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2343",
+							"uri": "http://localhost:8080/api/v1/becas/codigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas\/codigo",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "143",
+							"uri": "http://localhost:8080/api/v1/becas/codigo/2634858721729347030",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas\/codigo\/2634858721729347030",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "131",
+							"uri": "http://localhost:8080/api/v1/becas/codigo/reemplazo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas\/codigo\/reemplazo",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2344",
+							"uri": "http://localhost:8080/api/v1/bitacora",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/bitacora",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2345",
+							"uri": "http://localhost:8080/api/v1/bitacora?page=http%3A%2F%2Fwww.google.com%2F&pageSize=20&search=ZAP&filter%5Baccion%5D=filter%5Baccion%5D&filter%5Bdesde%5D=filter%5Bdesde%5D&filter%5Bhasta%5D=filter%5Bhasta%5D&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/bitacora (filter[accion],filter[desde],filter[hasta],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "129",
+							"uri": "http://localhost:8080/api/v1/bitacora?page=1&pageSize=20&search=ZAP&filter%5Baccion%5D=filter%5Baccion%5D&filter%5Bdesde%5D=filter%5Bdesde%5D&filter%5Bhasta%5D=filter%5Bhasta%5D&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/bitacora (filter[accion],filter[desde],filter[hasta],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "144",
+							"uri": "http://localhost:8080/api/v1/bitacora/8664290809066547914",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/bitacora\/8664290809066547914",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "130",
+							"uri": "http://localhost:8080/api/v1/bitacora/acciones",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/bitacora\/acciones",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2415",
+							"uri": "http://localhost:8080/api/v1/carreras?page=http%3A%2F%2Fwww.google.com%2F&pageSize=20",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/carreras (page,pageSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "128",
+							"uri": "http://localhost:8080/api/v1/carreras?page=1&pageSize=20",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/carreras (page,pageSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "50",
+							"uri": "http://localhost:8080/api/v1/comunicados?page=1&pageSize=20",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/comunicados (page,pageSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2435",
+							"uri": "http://localhost:8080/api/v1/convocatorias",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://localhost:8080/api/v1/convocatorias?page=1&pageSize=20&search=ZAP&filter%5Bestado%5D=filter%5Bestado%5D&filter%5Bgestion%5D=filter%5Bgestion%5D&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias (filter[estado],filter[gestion],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "145",
+							"uri": "http://localhost:8080/api/v1/convocatorias/1027098173007370623",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/1027098173007370623",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "146",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/2842349846707362060",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/2842349846707362060",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "46",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/acta",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/acta",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "147",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/acta/2421596726778510375",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/acta\/2421596726778510375",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2456",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/acta/descarga?actorCodigo=http%3A%2F%2Fwww.google.com%2F",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/acta\/descarga (actorCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "127",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/acta/descarga?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/acta\/descarga (actorCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "126",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/acta/vista-previa",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/acta\/vista-previa",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "125",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/adjudicacion",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/adjudicacion",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2466",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/padron",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/padron",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2468",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/padron?page=http%3A%2F%2Fwww.google.com%2F&pageSize=20&search=ZAP&filter%5Bestado%5D=filter%5Bestado%5D&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/padron (filter[estado],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "123",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/padron?page=1&pageSize=20&search=ZAP&filter%5Bestado%5D=filter%5Bestado%5D&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/padron (filter[estado],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "148",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/padron/7308766195090800128",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/padron\/7308766195090800128",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "124",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/padron/resumen",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/padron\/resumen",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "2467",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/planillas",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/planillas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/planillas?page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/planillas (page,pageSize,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "149",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/planillas/9117671235260603768",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/planillas\/9117671235260603768",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "122",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/planillas/resumen",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/planillas\/resumen",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "121",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/planillas/vista-previa?desde=desde&hasta=hasta",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/planillas\/vista-previa (desde,hasta)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2538",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resultados",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resultados",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "117",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resultados?search=ZAP&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resultados (page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "150",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resultados/198353664560494080",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resultados\/198353664560494080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "120",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resultados/decisiones?filter%5Bresultado%5D=filter%5Bresultado%5D&search=ZAP&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resultados\/decisiones (filter[resultado],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "119",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resultados/mio?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resultados\/mio (usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "118",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resultados/resumen",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resultados\/resumen",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "116",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resumen-reprocesamiento",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resumen-reprocesamiento",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2669",
+							"uri": "http://localhost:8080/api/v1/dashboard",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "151",
+							"uri": "http://localhost:8080/api/v1/dashboard/421589745272968783",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/421589745272968783",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "114",
+							"uri": "http://localhost:8080/api/v1/dashboard/bi?filter%5Bgestion%5D=filter%5Bgestion%5D&filter%5Bconvocatoria%5D=filter%5Bconvocatoria%5D",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/bi (filter[convocatoria],filter[gestion])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "152",
+							"uri": "http://localhost:8080/api/v1/dashboard/bi/7058364674980703592",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/bi\/7058364674980703592",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "115",
+							"uri": "http://localhost:8080/api/v1/dashboard/bi/excel?actorCodigo=actorCodigo&filter%5Bgestion%5D=filter%5Bgestion%5D&filter%5Bconvocatoria%5D=filter%5Bconvocatoria%5D",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/bi\/excel (actorCodigo,filter[convocatoria],filter[gestion])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "113",
+							"uri": "http://localhost:8080/api/v1/dashboard/filtros",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/filtros",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "111",
+							"uri": "http://localhost:8080/api/v1/dashboard/indicadores?filter%5Bgestion%5D=filter%5Bgestion%5D&filter%5Bconvocatoria%5D=filter%5Bconvocatoria%5D",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/indicadores (filter[convocatoria],filter[gestion])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "153",
+							"uri": "http://localhost:8080/api/v1/dashboard/indicadores/5786945288542736246",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/indicadores\/5786945288542736246",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "112",
+							"uri": "http://localhost:8080/api/v1/dashboard/indicadores/pdf?actorCodigo=actorCodigo&filter%5Bgestion%5D=filter%5Bgestion%5D&filter%5Bconvocatoria%5D=filter%5Bconvocatoria%5D",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dashboard\/indicadores\/pdf (actorCodigo,filter[convocatoria],filter[gestion])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "154",
+							"uri": "http://localhost:8080/api/v1/dispositivos-fcm/2517433948632000307",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dispositivos-fcm\/2517433948632000307",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "108",
+							"uri": "http://localhost:8080/api/v1/finalistas?filter%5BconvocatoriaId%5D=filter%5BconvocatoriaId%5D&search=ZAP&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas (filter[convocatoriaId],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "155",
+							"uri": "http://localhost:8080/api/v1/finalistas/1990732030267422380",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/1990732030267422380",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "156",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/9153214321521154287",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/9153214321521154287",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "157",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/documentos/8190605535215860685",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/documentos\/8190605535215860685",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "158",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/documentos/documentoCodigo/1211941423708295943",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/documentos\/documentoCodigo\/1211941423708295943",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "110",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/documentos/documentoCodigo/acceso",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/documentos\/documentoCodigo\/acceso",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "109",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/expediente",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/expediente",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://localhost:8080/api/v1/gestiones-academicas?page=1&pageSize=20&search=ZAP&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/gestiones-academicas (page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "159",
+							"uri": "http://localhost:8080/api/v1/gestiones-academicas/4576094473828728762",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/gestiones-academicas\/4576094473828728762",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "105",
+							"uri": "http://localhost:8080/api/v1/lista-priorizada?filter%5BconvocatoriaId%5D=filter%5BconvocatoriaId%5D&filter%5BcarreraId%5D=filter%5BcarreraId%5D&search=ZAP&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/lista-priorizada (filter[carreraId],filter[convocatoriaId],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "160",
+							"uri": "http://localhost:8080/api/v1/lista-priorizada/5742069852071314694",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/lista-priorizada\/5742069852071314694",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "107",
+							"uri": "http://localhost:8080/api/v1/lista-priorizada/convocatorias",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/lista-priorizada\/convocatorias",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "106",
+							"uri": "http://localhost:8080/api/v1/lista-priorizada/resumen?filter%5BconvocatoriaId%5D=filter%5BconvocatoriaId%5D",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/lista-priorizada\/resumen (filter[convocatoriaId])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "161",
+							"uri": "http://localhost:8080/api/v1/lotes-reprocesamiento/418089317465842993",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/lotes-reprocesamiento\/418089317465842993",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "104",
+							"uri": "http://localhost:8080/api/v1/lotes-reprocesamiento/codigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/lotes-reprocesamiento\/codigo",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "102",
+							"uri": "http://localhost:8080/api/v1/mi-beca?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/mi-beca (usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "162",
+							"uri": "http://localhost:8080/api/v1/mi-beca/6488541709982402329",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/mi-beca\/6488541709982402329",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "103",
+							"uri": "http://localhost:8080/api/v1/mi-beca/asistencias?usuarioCodigo=usuarioCodigo&page=1&pageSize=20&filter%5Bdesde%5D=filter%5Bdesde%5D&filter%5Bhasta%5D=filter%5Bhasta%5D&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/mi-beca\/asistencias (filter[desde],filter[hasta],page,pageSize,sort,usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://localhost:8080/api/v1/modelos-preseleccion?page=1&pageSize=20",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/modelos-preseleccion (page,pageSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "163",
+							"uri": "http://localhost:8080/api/v1/modelos-preseleccion/3819240513842082706",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/modelos-preseleccion\/3819240513842082706",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "101",
+							"uri": "http://localhost:8080/api/v1/modelos-preseleccion/vigente",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/modelos-preseleccion\/vigente",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "164",
+							"uri": "http://localhost:8080/api/v1/notificaciones/1867459371453769507",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/1867459371453769507",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "165",
+							"uri": "http://localhost:8080/api/v1/notificaciones/codigo/596789913159054354",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/codigo\/596789913159054354",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "99",
+							"uri": "http://localhost:8080/api/v1/notificaciones/me?userId=userId&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/me (page,pageSize,sort,userId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "166",
+							"uri": "http://localhost:8080/api/v1/notificaciones/me/1345942383374876734",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/me\/1345942383374876734",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "100",
+							"uri": "http://localhost:8080/api/v1/notificaciones/me/resumen?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/me\/resumen (userId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "167",
+							"uri": "http://localhost:8080/api/v1/panel/3509531897371178137",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/panel\/3509531897371178137",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "97",
+							"uri": "http://localhost:8080/api/v1/panel/administrador",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/panel\/administrador",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "96",
+							"uri": "http://localhost:8080/api/v1/panel/comedor?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/panel\/comedor (actorCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "95",
+							"uri": "http://localhost:8080/api/v1/panel/postulante?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/panel\/postulante (actorCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "77",
+							"uri": "http://localhost:8080/api/v1/perfil?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/perfil (userId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "168",
+							"uri": "http://localhost:8080/api/v1/planillas/2469269508033052098",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/2469269508033052098",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "169",
+							"uri": "http://localhost:8080/api/v1/planillas/codigo/6727671196507677554",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/codigo\/6727671196507677554",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://localhost:8080/api/v1/planillas/codigo/cotejos?page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/codigo\/cotejos (page,pageSize,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "170",
+							"uri": "http://localhost:8080/api/v1/planillas/codigo/cotejos/6848340778514638954",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/codigo\/cotejos\/6848340778514638954",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://localhost:8080/api/v1/planillas/codigo/cotejos/datos",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/codigo\/cotejos\/datos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "93",
+							"uri": "http://localhost:8080/api/v1/planillas/codigo/cotejos/registros?page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/codigo\/cotejos\/registros (page,pageSize,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "92",
+							"uri": "http://localhost:8080/api/v1/planillas/codigo/descarga?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/codigo\/descarga (actorCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "171",
+							"uri": "http://localhost:8080/api/v1/postulaciones/7535074933906129143",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/7535074933906129143",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "85",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo (usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "172",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/1505591553035539284",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/1505591553035539284",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos (usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "173",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos/8369200739950062899",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos\/8369200739950062899",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "174",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos/documento/2875781147958947098",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos\/documento\/2875781147958947098",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "87",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos/documento/acceso?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos\/documento\/acceso (usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "86",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/precalificacion",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/precalificacion",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "89",
+							"uri": "http://localhost:8080/api/v1/postulaciones/mi-borrador?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/mi-borrador (usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "88",
+							"uri": "http://localhost:8080/api/v1/postulaciones/mias?usuarioCodigo=usuarioCodigo&filter%5BgestionAcademica%5D=filter%5BgestionAcademica%5D&page=1&pageSize=20&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/mias (filter[gestionAcademica],page,pageSize,sort,usuarioCodigo)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "175",
+							"uri": "http://localhost:8080/api/v1/resultados/1312267694101757028",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/resultados\/1312267694101757028",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "84",
+							"uri": "http://localhost:8080/api/v1/resultados/convocatorias?page=1&pageSize=20",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/resultados\/convocatorias (page,pageSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "83",
+							"uri": "http://localhost:8080/api/v1/tipos-documento?page=1&pageSize=20&search=ZAP&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/tipos-documento (page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://localhost:8080/api/v1/usuarios?page=1&pageSize=20&search=ZAP&filter%5Brol%5D=filter%5Brol%5D&filter%5Bactivo%5D=filter%5Bactivo%5D&sort=sort",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios (filter[activo],filter[rol],page,pageSize,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "176",
+							"uri": "http://localhost:8080/api/v1/usuarios/508402019917008360",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios\/508402019917008360",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "177",
+							"uri": "http://localhost:8080/api/v1/usuarios/codigo/8064152146934790856",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios\/codigo\/8064152146934790856",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "178",
+							"uri": "http://localhost:8080/v3/4503578148447036608",
+							"nodeName": "http:\/\/localhost:8080\/v3\/4503578148447036608",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "79",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/entrega?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/entrega (actorCodigo)({fechaRecepcion,observaciones})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "http://localhost:8080/api/v1/perfil?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/perfil (userId)({correo,telefono,contrasenaActual})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "http://localhost:8080/api/v1/usuarios/codigo?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios\/codigo (actorCodigo)({nombres,apellidos,correo})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "74",
+							"uri": "http://localhost:8080/api/v1/asistencias?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/asistencias (actorCodigo)({becaCodigo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "75",
+							"uri": "http://localhost:8080/api/v1/asistencias/buscar-becado",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/asistencias\/buscar-becado ()({ci})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "69",
+							"uri": "http://localhost:8080/api/v1/auth/cambiar-contrasena?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/cambiar-contrasena (userId)({contrasenaActual,contrasenaNueva,confirmacionContrasena,refreshToken,confirmacionCoincide})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://localhost:8080/api/v1/auth/login",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/login ()({correo,contrasena})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "58",
+							"uri": "http://localhost:8080/api/v1/auth/recuperar-contrasena",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/recuperar-contrasena ()({correo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "57",
+							"uri": "http://localhost:8080/api/v1/auth/refresh",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/refresh ()({refreshToken})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "56",
+							"uri": "http://localhost:8080/api/v1/auth/registro",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/registro ()({nombres,apellidos,ci,registroUniversitario,carreraCodigo,telefono,correo,contrasena,confirmacionContrasena,confirmacionCoincide})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://localhost:8080/api/v1/auth/restablecer-contrasena",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/auth\/restablecer-contrasena ()({token,contrasena,confirmacionContrasena,confirmacionCoincide})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "http://localhost:8080/api/v1/becas/codigo/dar-de-baja?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas\/codigo\/dar-de-baja (actorCodigo)({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "53",
+							"uri": "http://localhost:8080/api/v1/becas/codigo/reemplazar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas\/codigo\/reemplazar (actorCodigo)({postulanteCodigo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "52",
+							"uri": "http://localhost:8080/api/v1/becas/codigo/suspender?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/becas\/codigo\/suspender (actorCodigo)({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "51",
+							"uri": "http://localhost:8080/api/v1/comunicados?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/comunicados (actorCodigo)({titulo,contenido,destinatarios,convocatoriaId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://localhost:8080/api/v1/contacto",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/contacto ()({nombre,correo,mensaje,sitioWeb})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://localhost:8080/api/v1/convocatorias?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias (actorCodigo)({nombre,gestionCodigo,fechaApertura,fechaCierre,cupos,puntajeMinimo,cantidadFinalistas,documentos:[{tipoDocumentoCodigo,obligatorio}]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/abrir?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/abrir (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "47",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/acta?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/acta (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/cerrar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/cerrar (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/finalistas?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/finalistas (actorCodigo)({cantidad})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/padron/alta?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/padron\/alta (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/planillas?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/planillas (actorCodigo)({fechaDesde,fechaHasta})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/reprocesar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/reprocesar (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo/resultados/publicar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo\/resultados\/publicar (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://localhost:8080/api/v1/dispositivos-fcm?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dispositivos-fcm (userId)({token,plataforma})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://localhost:8080/api/v1/dispositivos-fcm/baja?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dispositivos-fcm\/baja (userId)({token})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/adjudicar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/adjudicar (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/archivar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/archivar (actorCodigo)({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/auditorias?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/auditorias (actorCodigo)({resultado,observaciones,puntajeAcademico})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/devolver?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/devolver (actorCodigo)({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/no-adjudicar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/no-adjudicar (actorCodigo)({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://localhost:8080/api/v1/finalistas/codigo/rechazar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/codigo\/rechazar (actorCodigo)({motivo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://localhost:8080/api/v1/finalistas/notificaciones?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/finalistas\/notificaciones (actorCodigo)({finalistas:[],plazoEntrega,lugarHorario,documentos})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://localhost:8080/api/v1/gestiones-academicas?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/gestiones-academicas (actorCodigo)({etiqueta,fechaInicio,fechaFin})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://localhost:8080/api/v1/lista-priorizada/exportaciones?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/lista-priorizada\/exportaciones (actorCodigo)({convocatoriaId,carreraId,search})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://localhost:8080/api/v1/modelos-preseleccion?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/modelos-preseleccion (actorCodigo)({descripcion,parametros:[{clave,ponderacion}]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://localhost:8080/api/v1/notificaciones/codigo/leer?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/codigo\/leer (userId)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://localhost:8080/api/v1/notificaciones/leer-todo?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/leer-todo (userId)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://localhost:8080/api/v1/notificaciones/prueba?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/prueba (userId)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://localhost:8080/api/v1/planillas/codigo/cotejos?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/planillas\/codigo\/cotejos (actorCodigo)({totalRegistros,coincidencias,discrepancias,resultado,observaciones})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://localhost:8080/api/v1/postulaciones?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones (usuarioCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos?tipoDocumento=tipoDocumento",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos (tipoDocumento)(multipart:usuarioCodigo,archivo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/enviar?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/enviar (usuarioCodigo)({ingresosFamiliares,dependientes,procedencia,patrimonio,estadoVulnerabilidad,promedioAcademico,complementarios:{dependenciaEconomica,ocupacionSosten,rangoIngresos,tieneHijos,cantidadHijos,grupoFamiliar:[{nombre,parentesco,edad,ocupacion,observacion}],residencia:{provincia,zonaAnillo,barrio,calle},tenenciaVivienda,infraestructura:{dormitorios,banos,comedor,sala,patio},otroBeneficio,otroBeneficioDetalle,discapacidad,discapacidadDetalle,comentario}})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://localhost:8080/api/v1/usuarios?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios (actorCodigo)({nombres,apellidos,ci,correo,rol})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://localhost:8080/api/v1/usuarios/codigo/cambiar-rol?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios\/codigo\/cambiar-rol (actorCodigo)({rol})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://localhost:8080/api/v1/usuarios/codigo/desactivar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios\/codigo\/desactivar (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://localhost:8080/api/v1/usuarios/codigo/reactivar?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/usuarios\/codigo\/reactivar (actorCodigo)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo (actorCodigo)({nombre,gestionCodigo,fechaApertura,fechaCierre,cupos,puntajeMinimo,cantidadFinalistas,documentos:[{tipoDocumentoCodigo,obligatorio}]})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://localhost:8080/api/v1/gestiones-academicas/codigo?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/gestiones-academicas\/codigo (actorCodigo)({etiqueta,fechaInicio,fechaFin})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/borrador?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/borrador (usuarioCodigo)({ingresosFamiliares,dependientes,procedencia,patrimonio,estadoVulnerabilidad,promedioAcademico,complementarios:{dependenciaEconomica,ocupacionSosten,rangoIngresos,tieneHijos,cantidadHijos,grupoFamiliar:[{nombre,parentesco,edad,ocupacion,observacion}],residencia:{provincia,zonaAnillo,barrio,calle},tenenciaVivienda,infraestructura:{dormitorios,banos,comedor,sala,patio},otroBeneficio,otroBeneficioDetalle,discapacidad,discapacidadDetalle,comentario}})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos/documento",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos\/documento ()(multipart:usuarioCodigo,archivo)",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						}
+					],
+					"count": "179",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "10024",
+					"alertRef": "10024",
+					"alert": "Information Disclosure - Sensitive Information in URL",
+					"name": "Information Disclosure - Sensitive Information in URL",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+					"instances":[ 
+						{
+							"id": "90",
+							"uri": "http://localhost:8080/api/v1/dispositivos-fcm?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dispositivos-fcm (userId)({token,plataforma})",
+							"method": "POST",
+							"param": "userId",
+							"attack": "",
+							"evidence": "userId",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nuserId"
+						},
+						{
+							"id": "91",
+							"uri": "http://localhost:8080/api/v1/dispositivos-fcm/baja?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/dispositivos-fcm\/baja (userId)({token})",
+							"method": "POST",
+							"param": "userId",
+							"attack": "",
+							"evidence": "userId",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nuserId"
+						},
+						{
+							"id": "82",
+							"uri": "http://localhost:8080/api/v1/notificaciones/codigo/leer?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/codigo\/leer (userId)",
+							"method": "POST",
+							"param": "userId",
+							"attack": "",
+							"evidence": "userId",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nuserId"
+						},
+						{
+							"id": "80",
+							"uri": "http://localhost:8080/api/v1/notificaciones/leer-todo?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/leer-todo (userId)",
+							"method": "POST",
+							"param": "userId",
+							"attack": "",
+							"evidence": "userId",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nuserId"
+						},
+						{
+							"id": "81",
+							"uri": "http://localhost:8080/api/v1/notificaciones/prueba?userId=userId",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/notificaciones\/prueba (userId)",
+							"method": "POST",
+							"param": "userId",
+							"attack": "",
+							"evidence": "userId",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nuserId"
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Do not pass sensitive information in URIs.</p>",
+					"otherinfo": "<p>The URL contains potentially sensitive information. The following string was found via the pattern: user</p><p>userId</p>",
+					"reference": "",
+					"cweid": "598",
+					"wascid": "13",
+					"sourceid": "53"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "59",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos/documento?usuarioCodigo=usuarioCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos\/documento (usuarioCodigo)",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "DELETE ",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://localhost:8080/api/v1/convocatorias/codigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/convocatorias\/codigo",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://localhost:8080/v3/api-docs",
+							"nodeName": "http:\/\/localhost:8080\/v3\/api-docs",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "62",
+							"uri": "http://localhost:8080/api/v1/gestiones-academicas/codigo?actorCodigo=actorCodigo",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/gestiones-academicas\/codigo (actorCodigo)({etiqueta,fechaInicio,fechaFin})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "PUT ",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://localhost:8080/api/v1/postulaciones/codigo/documentos/documento",
+							"nodeName": "http:\/\/localhost:8080\/api\/v1\/postulaciones\/codigo\/documentos\/documento ()(multipart:usuarioCodigo,archivo)",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "PUT ",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "10"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
