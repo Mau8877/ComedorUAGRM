@@ -42,6 +42,7 @@ Fecha de ejecución: 30/11/2026.
 | [CU02](CU02%20-%20Enviar%20postulación%20a%20la%20Beca%20Comedor.md) | 3 | Correcto, Correcto, Correcto |
 | [CU03](CU03%20-%20Precalificar%20con%20IA.md) | 3 | Correcto, Correcto, Correcto |
 | [CU09](CU09%20-%20Generar%20planilla%20de%20asistencia.md) | 4 | Correcto, Correcto, Correcto, Correcto |
+| [CU11](CU11%20-%20Cotejar%20registro%20contra%20respaldo%20físico.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 | [CU13](CU13%20-%20Gestionar%20convocatoria%20y%20gestión%20académica.md) | 3 | Correcto, Correcto, Correcto |
 | [CU16](CU16%20-%20Digitalizar%20y%20adjuntar%20documentos.md) | 3 | Correcto, Correcto, Correcto |
 | [CU17](CU17%20-%20Guardar%20borrador%20de%20postulación.md) | 3 | Correcto, Correcto, Correcto |
@@ -52,6 +53,7 @@ Fecha de ejecución: 30/11/2026.
 ## Hallazgos de la ejecución (persona B)
 
 - **CU03:** el caso B detiene el contenedor del módulo de IA (`docker stop comedor-uagrm-ia`) y el C lo reanuda; la postulación pendiente se calificó sola en unos dos minutos.
+- **CU11:** los registros digitales de E08 son de octubre, por eso `cu11.spec.ts` genera por API (una sola vez) la planilla del 01/10/2026 al 31/10/2026 antes de los casos.
 - **CU23:** los casos A a D modifican el padrón (E06 queda con 3 becas; en E07 se suspende a Ana Zambrana Heredia y Mario Cuéllar Soliz reemplaza la baja), por eso se ejecutan una sola vez, en orden, sobre la base recién sembrada.
 - **CU09:** un primer intento del caso A, que falló en el script por un selector de diálogo, ya había generado una planilla del mismo periodo; por eso la lista de la captura final muestra dos planillas del 01/11/2026 al 30/11/2026.
 - **CU24:** la cuenta `postulante.finalista@prueba.local` sí tiene beca (escenario «[PRUEBA] Volumen»), por eso el caso «sin beca» usa un postulante nuevo registrado por API.
