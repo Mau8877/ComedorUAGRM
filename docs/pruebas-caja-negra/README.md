@@ -45,10 +45,12 @@ Fecha de ejecución: 30/11/2026.
 | [CU16](CU16%20-%20Digitalizar%20y%20adjuntar%20documentos.md) | 3 | Correcto, Correcto, Correcto |
 | [CU17](CU17%20-%20Guardar%20borrador%20de%20postulación.md) | 3 | Correcto, Correcto, Correcto |
 | [CU18](CU18%20-%20Validar%20elegibilidad%20y%20duplicados.md) | 2 | Correcto, Correcto |
+| [CU23](CU23%20-%20Gestionar%20padrón%20de%20becados.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 
 ## Hallazgos de la ejecución (persona B)
 
 - **CU03:** el caso B detiene el contenedor del módulo de IA (`docker stop comedor-uagrm-ia`) y el C lo reanuda; la postulación pendiente se calificó sola en unos dos minutos.
+- **CU23:** los casos A a D modifican el padrón (E06 queda con 3 becas; en E07 se suspende a Ana Zambrana Heredia y Mario Cuéllar Soliz reemplaza la baja), por eso se ejecutan una sola vez, en orden, sobre la base recién sembrada.
 - **Precondición por API:** los postulantes sembrados no pueden iniciar sesión (`password_hash = '!'`) y E01 no tiene documentos requeridos; `tests/e2e/caja-negra/preparacion.ts` crea la convocatoria «[CN] Convocatoria de postulación» y registra un postulante nuevo para cada caso.
 
 - **Puerto 80 ocupado:** en esta máquina el puerto 80 lo retenía otro proceso (Docker Desktop / `wslrelay`) y el contenedor `proxy` no pudo publicarlo. Como la web llama a la API directo en `http://localhost:8080` y el backend acepta el origen `http://localhost:5173` (CORS), las pruebas usaron el servidor de Vite del contenedor `frontend` (`http://localhost:5173`). No se modificó ningún archivo del repositorio.
