@@ -30,3 +30,17 @@ Fecha de ejecución: 24/11/2026. El resultado obtenido y el veredicto reflejan l
 ## Datos que cambiaron durante las pruebas
 
 Las pruebas modifican la base de desarrollo: E03 (Ana Zambrana auditada, Elena notificada), E04 (Elena adjudicada, Ana Zambrana devuelta, Ana Salvatierra archivada), E05 (publicada), E06 (acta 001/2026 generada) y varias cuentas nuevas. Para repetirlas hay que volver a sembrar la base (`docker compose down -v`).
+
+# Pruebas de caja negra: Persona B
+
+Casos de prueba de los 13 casos de uso de la persona B (convocatoria y postulación, preselección con IA, becados y asistencia, bitácora), con la misma estructura. Cada caso se ejecutó sobre el sistema real levantado con `docker compose up -d` sobre una base recién sembrada (`docker compose down -v`, datos `[PRUEBA]` E01 a E08). Las capturas se tomaron con Playwright (`tests/e2e/caja-negra/`, mismo `playwright.cn.config.ts`, con `WEB_URL=http://localhost:5173`).
+
+Fecha de ejecución: 30/11/2026.
+
+| CU | Casos | Resultado de cada caso |
+| --- | --- | --- |
+| [CU13](CU13%20-%20Gestionar%20convocatoria%20y%20gestión%20académica.md) | 3 | Correcto, Correcto, Correcto |
+
+## Hallazgos de la ejecución (persona B)
+
+- **Puerto 80 ocupado:** en esta máquina el puerto 80 lo retenía otro proceso (Docker Desktop / `wslrelay`) y el contenedor `proxy` no pudo publicarlo. Como la web llama a la API directo en `http://localhost:8080` y el backend acepta el origen `http://localhost:5173` (CORS), las pruebas usaron el servidor de Vite del contenedor `frontend` (`http://localhost:5173`). No se modificó ningún archivo del repositorio.
