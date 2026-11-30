@@ -1,0 +1,7 @@
+A becado: Cuenta | CI del becado | Buscar | Beca vigente | Registrar asistencia
+A: Cuenta | CI del becado | Buscar | Beca vigente | Siguiente becado
+B becado: Cuenta | CI del becado | Buscar | Beca vigente | Siguiente becado
+B: Cuenta | CI del becado | Buscar | Beca vigente | Siguiente becado
+C: Cuenta | CI del becado | Buscar | Beca suspendida | Siguiente becado · botón registrar habilitado=no existe
+C: Cuenta | CI del becado | Buscar | Beca suspendida | Siguiente becado · botones «Registrar asistencia»: 0
+D: Cuenta | CI del becado | Buscar
