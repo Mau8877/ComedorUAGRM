@@ -1,0 +1,14 @@
+V01: GET /bitacora sin Authorization → HTTP 401 ERR_AUTH_01 «Tu sesión no es válida. Inicia sesión de nuevo.»
+V02: payload alterado → HTTP 401 ERR_AUTH_01 «Tu sesión no es válida. Inicia sesión de nuevo.» · firma alterada → HTTP 401 ERR_AUTH_01 «Tu sesión no es válida. Inicia sesión de nuevo.» · token válido → 200
+V03: postulante GET /bitacora → HTTP 403 ERR_AUTH_07 «No tienes permiso para realizar esta acción.» · personal del comedor GET /bitacora → HTTP 403 ERR_AUTH_07 «No tienes permiso para realizar esta acción.» · postulante POST /asistencias/buscar-becado → HTTP 403 ERR_AUTH_07 «No tienes permiso para realizar esta acción.»
+V04: logout → HTTP 200 · refresh con el token cerrado → HTTP 401 ERR_AUTH_06 «Tu sesión expiró. Inicia sesión de nuevo.»
+V05: «' OR '1'='1' --» → HTTP 401 ERR_AUTH_04 «Correo o contraseña incorrectos.» · «admin@dubss.com' --» → HTTP 401 ERR_AUTH_04 «Correo o contraseña incorrectos.» · «admin@dubss.com'; DROP TABLE usuario; --» → HTTP 401 ERR_AUTH_04 «Correo o contraseña incorrectos.» · tabla usuario intacta: 84 filas
+V06: sin filtro → HTTP 200 total=158 · search «' OR 1=1 --» → HTTP 200 total=0 · search «%' UNION SELECT password_hash FROM usuario --» → HTTP 200 total=0
+V07: registro con etiquetas HTML en el nombre → HTTP 201
+V07: registro con etiquetas HTML en el nombre → HTTP 201
+V07: se ejecutó algún script (alert) = false · cabecera: Alternar sidebar ComedorU lunes, 30 de noviembre 2026 - 16:00 Notificaciones <S <img src=x onerror=alert(1)> <script>alert("xss")</script> Postulante POSTULACIÓN Mis postulaciones Resultados BECA Mi b
+V08: PNG con nombre .pdf y tipo application/pdf → 0 · ComedorUAGRM NUEVA POSTULACIÓN MIS POSTULACIONES NUEVA POSTULACIÓN Paso 3 de 3 · Documentos y envío Adjuntos (0 de 2) Hasta 5 archivos por documento Carnet de identidad Falta Adjuntar Certificado de ingresos Falta Adjuntar Atrás Guardar borrador Enviar postulación Adjuntar Carnet de identidad Cerrar Se aceptan PDF, JPG o PNG, hasta 5 MB El contenido del archivo no corresponde a su formato Archivo Vista previa no disponible para este formato.
+V09: #1 HTTP 401 ERR_AUTH_04  · #2 HTTP 401 ERR_AUTH_04  · #3 HTTP 401 ERR_AUTH_04  · #4 HTTP 401 ERR_AUTH_04  · #5 HTTP 401 ERR_AUTH_04  · #6 HTTP 403 ERR_AUTH_05  · con la contraseña correcta → HTTP 403 ERR_AUTH_05 «Tu cuenta está bloqueada temporalmente por demasiados intentos fallidos. Vuelve a intentarlo en 5 minutos.» · bloqueado_hasta=2026-11-30 20:06:05.039983+00
+V10: origen http://sitio-malicioso.example → HTTP 403 Access-Control-Allow-Origin=(ausente) · origen http://localhost:5173 → HTTP 200 Access-Control-Allow-Origin=http://localhost:5173
+V11: admin@dubss.com → $2a$10$… (60 caracteres) · becado.vigente@prueba.local → $2a$10$… (60 caracteres) · contraseñas en texto plano: 0
+V12: 130 peticiones seguidas a GET /carreras → {"200":93,"429":37} · petición #94: HTTP 429 ERR_SYS_02 «Demasiadas solicitudes, intentá de nuevo en unos segundos»

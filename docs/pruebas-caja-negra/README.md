@@ -65,3 +65,22 @@ Fecha de ejecución: 30/11/2026.
 - **Precondición por API:** los postulantes sembrados no pueden iniciar sesión (`password_hash = '!'`) y E01 no tiene documentos requeridos; `tests/e2e/caja-negra/preparacion.ts` crea la convocatoria «[CN] Convocatoria de postulación» y registra un postulante nuevo para cada caso.
 
 - **Puerto 80 ocupado:** en esta máquina el puerto 80 lo retenía otro proceso (Docker Desktop / `wslrelay`) y el contenedor `proxy` no pudo publicarlo. Como la web llama a la API directo en `http://localhost:8080` y el backend acepta el origen `http://localhost:5173` (CORS), las pruebas usaron el servidor de Vite del contenedor `frontend` (`http://localhost:5173`). No se modificó ningún archivo del repositorio.
+
+# Pruebas de vulnerabilidad (cap. 9, 9.3.3)
+
+Guion `tests/e2e/caja-negra/vulnerabilidad.spec.ts` (12 pruebas, en serie; la V12 agota el cupo de peticiones de la IP y va al final). Resultados en `capturas/VUL/observado.txt` y capturas `V07-final.png` y `V08-final.png`. Ejecutado el 30/11/2026: las 12 obtuvieron el resultado esperado.
+
+| ID | Control | Resultado |
+| --- | --- | --- |
+| V01 | Sin token | 401 ERR_AUTH_01 |
+| V02 | Token alterado (payload y firma) | 401 ERR_AUTH_01 |
+| V03 | Rol sin permiso | 403 ERR_AUTH_07 |
+| V04 | Refresh token tras cerrar sesión | 401 ERR_AUTH_06 |
+| V05 | Inyección SQL en login | 401 ERR_AUTH_04, tabla usuario intacta |
+| V06 | Inyección SQL en filtro de bitácora | 200 con 0 resultados |
+| V07 | XSS almacenado en el nombre | Se muestra literal, no se ejecuta (observación: el registro acepta etiquetas HTML en nombres) |
+| V08 | PNG disfrazado de PDF | «El contenido del archivo no corresponde a su formato» |
+| V09 | Fuerza bruta | Bloqueo tras 5 fallos (403 ERR_AUTH_05, 5 min) |
+| V10 | CORS origen ajeno | 403 sin Access-Control-Allow-Origin |
+| V11 | Contraseñas en la base | BCrypt $2a$10$, ninguna en texto plano |
+| V12 | Límite de peticiones | 429 ERR_SYS_02 al agotar el cupo |
