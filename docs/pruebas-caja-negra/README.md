@@ -49,6 +49,7 @@ Fecha de ejecución: 30/11/2026.
 | [CU18](CU18%20-%20Validar%20elegibilidad%20y%20duplicados.md) | 2 | Correcto, Correcto |
 | [CU23](CU23%20-%20Gestionar%20padrón%20de%20becados.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 | [CU24](CU24%20-%20Consultar%20historial%20de%20asistencia%20y%20estado%20de%20beca.md) | 4 | Correcto, Correcto, Correcto, Correcto |
+| [CU25](CU25%20-%20Consultar%20bitácora%20de%20acciones.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 
 ## Hallazgos de la ejecución (persona B)
 
