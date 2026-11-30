@@ -50,6 +50,7 @@ Fecha de ejecución: 30/11/2026.
 | [CU23](CU23%20-%20Gestionar%20padrón%20de%20becados.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 | [CU24](CU24%20-%20Consultar%20historial%20de%20asistencia%20y%20estado%20de%20beca.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 | [CU25](CU25%20-%20Consultar%20bitácora%20de%20acciones.md) | 4 | Correcto, Correcto, Correcto, Correcto |
+| [CU26](CU26%20-%20Parametrizar%20modelo%20de%20preselección%20y%20reprocesar%20puntajes.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 
 ## Hallazgos de la ejecución (persona B)
 
@@ -58,6 +59,7 @@ Fecha de ejecución: 30/11/2026.
 - **CU23:** los casos A a D modifican el padrón (E06 queda con 3 becas; en E07 se suspende a Ana Zambrana Heredia y Mario Cuéllar Soliz reemplaza la baja), por eso se ejecutan una sola vez, en orden, sobre la base recién sembrada.
 - **CU09:** un primer intento del caso A, que falló en el script por un selector de diálogo, ya había generado una planilla del mismo periodo; por eso la lista de la captura final muestra dos planillas del 01/11/2026 al 30/11/2026.
 - **CU24:** la cuenta `postulante.finalista@prueba.local` sí tiene beca (escenario «[PRUEBA] Volumen»), por eso el caso «sin beca» usa un postulante nuevo registrado por API.
+- **CU26 (observación):** antes de guardar, la pantalla anunciaba la versión «v1.0» («Nuevo (v1.0)», «Guardar versión v1.0»), pero el backend creó la «v1.1» porque la v1.0 ya existía archivada; la versión guardada es correcta, la que se anuncia no. Además, las convocatorias sembradas E02 a E04 muestran «Calificadas: 0» en el reprocesamiento porque la semilla no les crea respuestas socioeconómicas (la consulta las exige); por eso el caso C usa «[CN] Convocatoria de postulación». Los casos cambian la versión vigente y los puntajes: se ejecutan una sola vez sobre la base recién sembrada.
 - **Precondición por API:** los postulantes sembrados no pueden iniciar sesión (`password_hash = '!'`) y E01 no tiene documentos requeridos; `tests/e2e/caja-negra/preparacion.ts` crea la convocatoria «[CN] Convocatoria de postulación» y registra un postulante nuevo para cada caso.
 
 - **Puerto 80 ocupado:** en esta máquina el puerto 80 lo retenía otro proceso (Docker Desktop / `wslrelay`) y el contenedor `proxy` no pudo publicarlo. Como la web llama a la API directo en `http://localhost:8080` y el backend acepta el origen `http://localhost:5173` (CORS), las pruebas usaron el servidor de Vite del contenedor `frontend` (`http://localhost:5173`). No se modificó ningún archivo del repositorio.
