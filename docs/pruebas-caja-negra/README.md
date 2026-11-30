@@ -41,6 +41,7 @@ Fecha de ejecución: 30/11/2026.
 | --- | --- | --- |
 | [CU02](CU02%20-%20Enviar%20postulación%20a%20la%20Beca%20Comedor.md) | 3 | Correcto, Correcto, Correcto |
 | [CU03](CU03%20-%20Precalificar%20con%20IA.md) | 3 | Correcto, Correcto, Correcto |
+| [CU09](CU09%20-%20Generar%20planilla%20de%20asistencia.md) | 4 | Correcto, Correcto, Correcto, Correcto |
 | [CU13](CU13%20-%20Gestionar%20convocatoria%20y%20gestión%20académica.md) | 3 | Correcto, Correcto, Correcto |
 | [CU16](CU16%20-%20Digitalizar%20y%20adjuntar%20documentos.md) | 3 | Correcto, Correcto, Correcto |
 | [CU17](CU17%20-%20Guardar%20borrador%20de%20postulación.md) | 3 | Correcto, Correcto, Correcto |
@@ -51,6 +52,7 @@ Fecha de ejecución: 30/11/2026.
 
 - **CU03:** el caso B detiene el contenedor del módulo de IA (`docker stop comedor-uagrm-ia`) y el C lo reanuda; la postulación pendiente se calificó sola en unos dos minutos.
 - **CU23:** los casos A a D modifican el padrón (E06 queda con 3 becas; en E07 se suspende a Ana Zambrana Heredia y Mario Cuéllar Soliz reemplaza la baja), por eso se ejecutan una sola vez, en orden, sobre la base recién sembrada.
+- **CU09:** un primer intento del caso A, que falló en el script por un selector de diálogo, ya había generado una planilla del mismo periodo; por eso la lista de la captura final muestra dos planillas del 01/11/2026 al 30/11/2026.
 - **Precondición por API:** los postulantes sembrados no pueden iniciar sesión (`password_hash = '!'`) y E01 no tiene documentos requeridos; `tests/e2e/caja-negra/preparacion.ts` crea la convocatoria «[CN] Convocatoria de postulación» y registra un postulante nuevo para cada caso.
 
 - **Puerto 80 ocupado:** en esta máquina el puerto 80 lo retenía otro proceso (Docker Desktop / `wslrelay`) y el contenedor `proxy` no pudo publicarlo. Como la web llama a la API directo en `http://localhost:8080` y el backend acepta el origen `http://localhost:5173` (CORS), las pruebas usaron el servidor de Vite del contenedor `frontend` (`http://localhost:5173`). No se modificó ningún archivo del repositorio.
