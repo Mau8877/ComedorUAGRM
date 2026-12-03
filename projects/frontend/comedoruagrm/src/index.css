@@ -110,3 +110,39 @@
     transform: translateX(300%);
   }
 }
+
+/* Landing (features/landing): haz que escanea las carpetas y flotación del fondo */
+@keyframes landing-escaneo {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  90% {
+    left: 100%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes landing-flotar {
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+.landing-escaneo {
+  animation: landing-escaneo 1.8s linear both;
+}
+
+.landing-flotar {
+  animation: landing-flotar 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-flotar {
+    animation: none;
+  }
+}
