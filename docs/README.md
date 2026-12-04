@@ -406,7 +406,7 @@ repo y sirven de plantilla).
 
 ### 6.1 Raíz (`.env`, a partir de `.env.example`)
 
-Usadas por `docker-compose.yml` para levantar `postgres` y `minio`:
+Usadas por `docker-compose.yml` para levantar `postgres`, `minio` e `ia`:
 
 | Variable | Ejemplo | Para qué |
 | --- | --- | --- |
@@ -415,6 +415,8 @@ Usadas por `docker-compose.yml` para levantar `postgres` y `minio`:
 | `POSTGRES_PASSWORD` | `comedor_uagrm_local_pass_123` | Password de Postgres |
 | `MINIO_ROOT_USER` | `minio_admin` | Usuario admin de MinIO (mínimo 3 caracteres, si no MinIO no arranca) |
 | `MINIO_ROOT_PASSWORD` | `minio_local_pass_123` | Password admin de MinIO (**mínimo 8 caracteres**, si no MinIO tira `FATAL` y no arranca — pasó de verdad en esta sesión) |
+| `OPENROUTER_API_KEY` | (vacía, **nunca se versiona**) | Clave de OpenRouter para el asistente y la revisión previa (CU-EXTRA-02 y 03), la usa el servicio `ia`. Sin ella ambas ayudas quedan «no disponibles» y el resto funciona igual |
+| `LLM_MODELO` | `anthropic/claude-haiku-5.5` | Opcional: modelo de OpenRouter que usa el servicio `ia` |
 
 ### 6.2 Backend core (`projects/backend/comedor-uagrm-core/.env`, a partir de `.env.example`)
 
