@@ -89,6 +89,8 @@ sigue *por definir con la DUBSS*.
 | `POST /api/v1/puntaje` | Calcula el puntaje de una postulación |
 | `POST /api/v1/segunda-opinion` | Contrasta ese puntaje con el de un modelo aprendido (no lo usa el core) |
 | `GET /api/v1/segunda-opinion/metricas` | Métricas del entrenamiento del modelo aprendido |
+| `POST /api/v1/asistente/responder` | Responde una duda del postulante con un LLM (CU-EXTRA-02) |
+| `POST /api/v1/revision-formulario` | Revisa la coherencia del formulario antes de enviarlo (CU-EXTRA-03) |
 
 `POST /api/v1/puntaje` recibe lo mismo que `SolicitudPuntaje` del core (camelCase)
 y responde `{ "puntaje", "modelo", "detalle" }`:
@@ -141,22 +143,50 @@ Guarda `app/modelos/ml_v1.joblib` y `ml_v1.metricas.json` (R², MAE, correlació
 del 10 % más necesitado acierta, importancia de cada variable). Si falta el archivo, la ruta
 responde `503`.
 
+## Asistente y revisión previa (modelo de lenguaje)
+
+Dos ayudas para el postulante que **no** tocan el puntaje oficial. Usan un modelo de lenguaje por
+OpenRouter (API compatible con OpenAI, llamada con `urllib`):
+
+| Variable | Por defecto | Para qué |
+| --- | --- | --- |
+| `OPENROUTER_API_KEY` | (vacía) | Clave de OpenRouter. Sin ella el LLM queda «no disponible» |
+| `LLM_MODELO` | `anthropic/claude-haiku-5.5` | Modelo de OpenRouter |
+| `LLM_URL` | `https://openrouter.ai/api/v1/chat/completions` | Endpoint de chat |
+| `LLM_TIMEOUT_SEGUNDOS` | `25` | Tiempo de espera de cada llamada |
+
+- **Asistente** (`app/asistente.py`): responde solo con `app/conocimiento/beca_comedor.md` y la
+  convocatoria que manda el core. Lo que la DUBSS no definió no se inventa. Sin LLM responde `503`.
+- **Revisión** (`app/revision.py`): comprobaciones automáticas fijas (`origen: "reglas"`, siempre) más
+  hasta 4 observaciones del LLM (`origen: "ia"`). Si el LLM falla o su JSON no sirve, devuelve solo
+  las reglas con `iaDisponible: false`.
+- Al LLM no le llegan nombre, CI ni contacto: el core anonimiza antes. No se loguean los cuerpos.
+- La variable se lee en cada llamada; con Docker va en el `.env` de la raíz (servicio `ia`). Fuera de
+  Docker hay que exportarla antes de `uvicorn`.
+
 ## Estructura
 
 ```
 comedor-uagrm-ia/
 ├── app/
-│   ├── main.py            # FastAPI: /health y /api/v1/puntaje
+│   ├── main.py            # FastAPI: rutas
 │   ├── schemas.py         # contrato con el core (SolicitudPuntaje, PuntajeCalculado)
 │   ├── scoring.py         # niveles por variable y puntaje ponderado
 │   ├── config.py          # versión por defecto, tope de 70 y ponderaciones por defecto
 │   ├── ml.py              # segunda opinión: carga y predicción del modelo aprendido
+│   ├── llm.py             # cliente del modelo de lenguaje (OpenRouter)
+│   ├── asistente.py       # asistente de la convocatoria (CU-EXTRA-02)
+│   ├── revision.py        # revisión previa del formulario (CU-EXTRA-03)
+│   ├── schemas_asistente.py # contrato del asistente y la revisión con el core
+│   ├── conocimiento/      # base de conocimiento del asistente (beca_comedor.md)
 │   └── modelos/           # ml_v1.joblib y sus métricas (generados por training/)
 ├── training/              # datos sintéticos y entrenamiento del modelo aprendido
 ├── tests/
 │   ├── test_health.py
 │   ├── test_puntaje.py    # contrato, rango 0-70, monotonía, parámetros y rechazos
-│   └── test_segunda_opinion.py
+│   ├── test_segunda_opinion.py
+│   ├── test_asistente.py
+│   └── test_revision.py
 ├── Dockerfile             # imagen de ejecución (producción); el compose de desarrollo no la usa
 ├── pyproject.toml         # configuración de pytest y ruff
 ├── requirements.txt       # dependencias de ejecución
