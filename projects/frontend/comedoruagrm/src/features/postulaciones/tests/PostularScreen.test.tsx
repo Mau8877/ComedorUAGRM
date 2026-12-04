@@ -154,6 +154,44 @@ describe('PostularScreen (CU-02)', () => {
     expect(navegar).toHaveBeenCalledWith({ to: '/mis-postulaciones/$codigo', params: { codigo: 'post-1' } })
   })
 
+  describe('ayudas con IA (CU-EXTRA-02 y CU-EXTRA-03)', () => {
+    it('en el paso 3 la revisión previa manda lo escrito y «Corregir en el formulario» vuelve al paso 2', async () => {
+      cliente.post
+        .mockResolvedValueOnce({ data: formulario({ respuesta: { ...respuestaCompleta, guardadoEn: null } }) })
+        .mockResolvedValueOnce({
+          data: {
+            disponible: true,
+            iaDisponible: true,
+            resumen: null,
+            observaciones: [{ campo: 'dependientes', nivel: 'sugerencia', mensaje: 'Revisa el grupo familiar.', origen: 'reglas' }],
+          },
+        })
+      const { user } = montar()
+
+      await user.click(await screen.findByRole('button', { name: 'Continuar' }))
+      await user.click(await screen.findByRole('button', { name: 'Continuar' }))
+      await user.click(await screen.findByRole('button', { name: 'Revisar mis respuestas' }))
+
+      expect(await screen.findByText('Revisa el grupo familiar.')).toBeInTheDocument()
+      expect(cliente.post).toHaveBeenLastCalledWith(
+        '/asistente/revisar-formulario',
+        expect.objectContaining({ dependientes: 4, ingresosFamiliares: 1800, procedencia: 'Provincia' }),
+      )
+      await user.click(screen.getByRole('button', { name: 'Corregir en el formulario' }))
+      expect(await screen.findByLabelText(/Promedio académico/)).toHaveValue('72.5')
+    })
+
+    it('«¿Dudas? Pregunta al asistente» abre el chat sin salir del formulario', async () => {
+      cliente.post.mockResolvedValueOnce({ data: formulario() })
+      const { user } = montar()
+
+      await user.click(await screen.findByRole('button', { name: /Pregunta al asistente/ }))
+
+      expect(await screen.findByText('Asistente de la Beca Comedor')).toBeInTheDocument()
+      expect(screen.getByLabelText('Tu pregunta')).toBeInTheDocument()
+    })
+  })
+
   it('si el backend dice que faltan documentos muestra el motivo y deja corregir sin perder lo escrito', async () => {
     cliente.post
       .mockResolvedValueOnce({ data: formulario({ respuesta: { ...respuestaCompleta, guardadoEn: null } }) })

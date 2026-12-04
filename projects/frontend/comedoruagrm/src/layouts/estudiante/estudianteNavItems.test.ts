@@ -17,6 +17,10 @@ describe('estudianteNavItems', () => {
     expect(estudianteNavItems).toContainEqual(expect.objectContaining({ label: 'Mi beca', href: '/mi-beca' }))
   })
 
+  it('tiene la entrada «Asistente» que lleva al chat de la convocatoria (CU-EXTRA-02)', () => {
+    expect(estudianteNavItems).toContainEqual(expect.objectContaining({ label: 'Asistente', href: '/asistente' }))
+  })
+
   it('conserva «Perfil» y ya no tiene «Mi Menú» ni «Mis Pedidos» (sin pantalla)', () => {
     const etiquetas = estudianteNavItems.map((item) => item.label)
 
@@ -33,6 +37,7 @@ describe('estudianteNavItems', () => {
     expect(estudianteNavItems.map((item) => item.label)).toEqual([
       'Mis postulaciones',
       'Resultados',
+      'Asistente',
       'Mi beca',
       'Perfil',
     ])

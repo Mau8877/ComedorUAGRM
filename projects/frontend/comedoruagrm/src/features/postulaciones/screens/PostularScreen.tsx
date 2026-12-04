@@ -10,7 +10,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import { MessageCircleQuestionIcon } from 'lucide-react'
+
 import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { ChatAsistente, RevisionPreviaPanel } from '@/features/asistente'
 import { etiquetaRol, useCerrarSesion } from '@/features/auth'
 import type { Usuario } from '@/features/auth'
 import { useAccionesDeCuenta } from '@/features/perfil'
@@ -121,6 +125,8 @@ function AsistentePostulacion({ formulario }: { formulario: FormularioPostulacio
   const [paso, setPaso] = useState(0)
   const [valores, setValores] = useState<RespuestasSocioeconomicasValues>(() => valoresIniciales(formulario.respuesta))
   const [confirmando, setConfirmando] = useState(false)
+  // Panel lateral con el asistente de la convocatoria (CU-EXTRA-02), disponible en los tres pasos.
+  const [asistenteAbierto, setAsistenteAbierto] = useState(false)
   const [error, setError] = useState<ErrorEnvio | null>(null)
   const [comprobante, setComprobante] = useState<ComprobantePostulacion | null>(null)
   // Evita el doble envío aunque el segundo clic llegue antes de que React pinte el estado «enviando» (A6).
@@ -184,10 +190,26 @@ function AsistentePostulacion({ formulario }: { formulario: FormularioPostulacio
             <div key={nombre} className={`h-1.5 flex-1 rounded-full ${i <= paso ? 'bg-primary' : 'bg-muted'}`} />
           ))}
         </div>
-        <p className="text-sm text-muted-foreground">
-          Paso {paso + 1} de {PASOS.length} · <strong className="text-foreground">{PASOS[paso]}</strong>
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground">
+            Paso {paso + 1} de {PASOS.length} · <strong className="text-foreground">{PASOS[paso]}</strong>
+          </p>
+          <Button variant="outline" size="sm" onClick={() => setAsistenteAbierto(true)}>
+            <MessageCircleQuestionIcon />
+            ¿Dudas? Pregunta al asistente
+          </Button>
+        </div>
       </nav>
+
+      <Sheet open={asistenteAbierto} onOpenChange={setAsistenteAbierto}>
+        <SheetContent className="w-full gap-0 sm:max-w-md">
+          <SheetHeader>
+            <SheetTitle>Asistente de la Beca Comedor</SheetTitle>
+            <SheetDescription>Resuelve tus dudas sin salir del formulario: no se pierde lo que escribiste.</SheetDescription>
+          </SheetHeader>
+          <ChatAsistente className="flex-1 px-4 pb-4" />
+        </SheetContent>
+      </Sheet>
 
       {esReenvio && (
         <p role="status" className="rounded-md border border-warning/30 bg-warning/10 p-3 text-sm">
@@ -254,6 +276,13 @@ function AsistentePostulacion({ formulario }: { formulario: FormularioPostulacio
               ✓ Borrador guardado · {formatearHora(guardadoEn)}
             </p>
           )}
+          <RevisionPreviaPanel
+            obtenerFormulario={() => {
+              const resultado = aBorrador(valores)
+              return resultado.ok ? resultado.borrador : null
+            }}
+            onIrAlFormulario={() => setPaso(1)}
+          />
           <DocumentosPostulacionPanel codigo={formulario.postulacion} />
           <div className="flex flex-wrap justify-between gap-2">
             <Button variant="outline" onClick={() => setPaso(1)}>

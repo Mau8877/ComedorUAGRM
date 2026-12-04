@@ -1,4 +1,4 @@
-import { ClipboardCheckIcon, TrophyIcon, UserIcon, WalletCardsIcon } from 'lucide-react'
+import { ClipboardCheckIcon, MessageCircleQuestionIcon, TrophyIcon, UserIcon, WalletCardsIcon } from 'lucide-react'
 
 import type { NavItem } from '@/components/layout'
 
@@ -6,6 +6,7 @@ import type { NavItem } from '@/components/layout'
 export const estudianteNavItems: NavItem[] = [
   { label: 'Mis postulaciones', href: '/mis-postulaciones', icon: ClipboardCheckIcon, grupo: 'Postulación' },
   { label: 'Resultados', href: '/resultados', icon: TrophyIcon, grupo: 'Postulación' },
+  { label: 'Asistente', href: '/asistente', icon: MessageCircleQuestionIcon, grupo: 'Postulación' },
   { label: 'Mi beca', href: '/mi-beca', icon: WalletCardsIcon, grupo: 'Beca' },
   { label: 'Perfil', href: '/perfil', icon: UserIcon, grupo: 'Cuenta' },
 ]
