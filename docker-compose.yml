@@ -177,6 +177,10 @@ services:
       # Los .pyc no se escriben en tu carpeta montada (evita ensuciar el repo)
       - PYTHONDONTWRITEBYTECODE=1
       - WATCHFILES_FORCE_POLLING=true
+      # LLM (OpenRouter) del asistente y la revisión previa del postulante. Sin clave, el asistente dice
+      # «no disponible» y la revisión hace solo las comprobaciones automáticas; el puntaje no lo usa.
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - LLM_MODELO=${LLM_MODELO:-anthropic/claude-haiku-5.5}
     healthcheck:
       test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s

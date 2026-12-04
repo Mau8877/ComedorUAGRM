@@ -98,6 +98,10 @@ services:
   ia:
     image: ${ECR_REGISTRY}/comedor-ia:${IMAGE_TAG:-latest}
     restart: unless-stopped
+    environment:
+      # LLM (OpenRouter) del asistente y la revisión previa; sin clave quedan «no disponibles».
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      LLM_MODELO: ${LLM_MODELO:-anthropic/claude-haiku-5.5}
     healthcheck:
       test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 15s
