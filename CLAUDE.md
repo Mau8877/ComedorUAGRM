@@ -12,7 +12,9 @@ proyectos independientes más la infraestructura de desarrollo:
     y la app mobile, y al que le aplican las rules de `.claude/rules/backend/`.
   - **`comedor-uagrm-ia/`** — módulo de IA en Python + FastAPI (el puntaje de
     vulnerabilidad de la preselección, que consume `comedor-uagrm-core` por la
-    red interna). Expone `/health` y `POST /api/v1/puntaje`; sus rules están
+    red interna). Expone `/health` y `POST /api/v1/puntaje`, y además las ayudas
+    con modelo de lenguaje para el postulante (asistente y revisión previa, vía
+    OpenRouter, CU-EXTRA-02 y CU-EXTRA-03); sus rules están
     en `.claude/rules/backend-ia/`.
 - **`projects/frontend`** — contiene dos proyectos de frontend
   independientes, cada uno con su propio stack:

@@ -10,7 +10,7 @@ Reglas de `projects/backend/comedor-uagrm-ia` (Python + FastAPI), definidas con 
 
 ## Contrato con el core
 
-- Una sola ruta de negocio: `POST /api/v1/puntaje`. Su cuerpo y su respuesta son los de
+- La ruta del puntaje oficial es `POST /api/v1/puntaje`. Su cuerpo y su respuesta son los de
   `SolicitudPuntaje` y `PuntajeCalculado` del core (`features/preseleccion/dto/`), en camelCase. Si uno
   cambia, cambia el otro **en el mismo cambio**, junto con `app/schemas.py` y los tests.
 - **El puntaje va de 0 a 70** (`PUNTAJE_MAXIMO`). Lo fija la documentación de grado (la IA aporta hasta 70
@@ -44,6 +44,23 @@ Reglas de `projects/backend/comedor-uagrm-ia` (Python + FastAPI), definidas con 
   reemplaza el generador y se reentrena.
 - Un cambio a las variables del puntaje obliga a reentrenar (`python -m training.entrenar`) y a
   versionar de nuevo el archivo de `app/modelos/`.
+
+## Asistente y revisión previa (modelo de lenguaje)
+
+- `POST /api/v1/asistente/responder` (CU-EXTRA-02) y `POST /api/v1/revision-formulario` (CU-EXTRA-03)
+  son ayudas para el postulante: **no** forman parte del puntaje oficial, el core no las guarda y no
+  cambian el contrato de `/api/v1/puntaje`. Su contrato es el de `app/schemas_asistente.py` y los DTO
+  `*Ia` de `features/asistente/dto/` del core: si uno cambia, cambia el otro en el mismo cambio.
+- El modelo de lenguaje se llama solo desde `app/llm.py` (OpenRouter, `OPENROUTER_API_KEY` y
+  `LLM_MODELO`). La clave vive solo en el `.env`, nunca en el repositorio ni en un log.
+- El asistente responde solo con `app/conocimiento/beca_comedor.md` y la convocatoria que manda el
+  core. Lo que la DUBSS no definió se escribe «no definido» en esa base y no se inventa en el prompt.
+  Nunca estima un puntaje.
+- La revisión siempre devuelve las comprobaciones automáticas aunque el LLM falle; las del LLM van
+  marcadas `origen: "ia"`. Sin LLM: el asistente responde `503` y el core lo muestra como «no
+  disponible» con `200`, sin error.
+- Al LLM no le llegan nombre, CI, contacto, nombres del grupo familiar, barrio ni calle.
+- Los tests nunca llaman a OpenRouter: el LLM se simula.
 
 ## Privacidad
 
